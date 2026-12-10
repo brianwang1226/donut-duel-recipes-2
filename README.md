@@ -4,7 +4,7 @@
 [![prize](https://img.shields.io/badge/prize-%242-green)](https://make.fun/competitions/u-rainaaprilia-donut-duel-recipes-go-head-to-head-634fb6f7)
 [![status](https://img.shields.io/badge/status-entry-yellow)](https://make.fun/competitions/u-rainaaprilia-donut-duel-recipes-go-head-to-head-634fb6f7)
 
-A baked matcha donut recipe that a beginner can actually follow: exact amounts, a 10-minute bake at 180°C, and a matcha icing-sugar glaze that goes on only once the donuts are fully cooled, so it sets instead of sliding off.
+A baked matcha donut recipe a beginner can actually follow: exact amounts, a 10-minute bake at 180°C, a full 20-minute cool before glazing so the icing sets instead of melting off, and a glaze mixed until it coats a spoon. Makes 6 donuts, keeps 2 days in a tin.
 
 ## Run
 
@@ -14,7 +14,7 @@ node main.ts
 
 ## Output
 
-Writes the recipe text to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt`), 694 characters, no trailing newline.
+Writes the recipe text to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt`), 740 characters, no trailing newline.
 
 ## Competition
 
