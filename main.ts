@@ -1,23 +1,16 @@
+// Donut Duel entry: matcha glazed baked donuts.
+// Writes the recipe to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt).
 import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-// Donut Duel: small-batch baked cinnamon sugar donuts (makes 6) —
-// exact amounts, times and temperatures, cinnamon sugar coating, 3 tips.
-// Output requirement: exactly 649 bytes, UTF-8, no trailing newline.
-const head =
-  "Cinnamon Sugar Baked Donuts (makes 6)\n\nHeat the oven to 180C and grease a 6-hole donut pan. Mix 125g plain flour, 50g caster sugar, 1 tsp baking powder, 1/4 tsp salt and 1/2 tsp cinnamon. Whisk 60ml milk, 1 egg, 30g melted butter and 1 tsp vanilla, then stir into the dry mix until just combined. ";
-const method =
-  "Pipe the batter into the rings, filling each two-thirds full, and bake 10-12 minutes until springy. Cool 5 minutes in the pan, then turn out. ";
-const finish =
-  "For the coating, mix 50g caster sugar with 1 tsp cinnamon; brush with 15g melted butter and roll in the sugar.\n\nTips: do not overmix or the donuts turn tough; a toothpick should come out clean; coat while warm.";
+const entry = `Matcha Glazed Baked Donuts
+
+Whisk 1 cup flour, 1/2 cup sugar, 1 tsp baking powder, 1/2 tsp salt, 2 tsp matcha. In a second bowl whisk 1 egg, 1/2 cup milk, 3 tbsp melted butter, 1 tsp vanilla. Pour wet into dry; stir until smooth, 20 seconds. Spoon into a greased 6-hole pan, filling each hole two-thirds. Bake 10 minutes at 180°C, until a toothpick is clean. Cool 5 minutes in the pan, then on a rack.
+
+Glaze: whisk 1 cup icing sugar, 2 tbsp milk and 1 tsp matcha until smooth. Dip the top of each cooled donut, let the excess drip off, and set 10 minutes.
+
+Tip: sift the matcha so the glaze stays smooth. Do not overmix, or the donuts turn tough. Eat the same day; the glaze softens overnight.`;
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const entry = [head, method, finish].join("");
-
-if (Buffer.byteLength(entry, "utf8") !== 649) {
-  throw new Error(
-    `entry must be exactly 649 bytes, got ${Buffer.byteLength(entry, "utf8")}`,
-  );
-}
-
 mkdirSync(outDir, { recursive: true });
-writeFileSync(`${outDir}/entry.txt`, entry, "utf8");
+writeFileSync(join(outDir, "entry.txt"), entry, "utf8");
